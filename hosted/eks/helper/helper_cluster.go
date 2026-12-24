@@ -502,9 +502,13 @@ func ListEKSAllVersions(client *rancher.Client) (allVersions []string, err error
 		return
 	}
 
-	allVersions = []string{"1.35", "1.34", "1.33"}
+	allVersions = []string{"1.37", "1.36", "1.35"}
 
-	if strings.Contains(serverVersion, "2.13") || strings.Contains(serverVersion, "2.12") {
+	if strings.Contains(serverVersion, "2.16") {
+		allVersions = []string{"1.37", "1.36", "1.35"}
+	} else if strings.Contains(serverVersion, "2.15") || strings.Contains(serverVersion, "2.14") {
+		allVersions = []string{"1.35", "1.34", "1.33"}
+	} else if strings.Contains(serverVersion, "2.13") || strings.Contains(serverVersion, "2.12") {
 		allVersions = []string{"1.33", "1.32", "1.31"}
 	} else if strings.Contains(serverVersion, "2.11") {
 		allVersions = []string{"1.32", "1.31", "1.30"}

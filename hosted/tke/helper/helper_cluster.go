@@ -45,9 +45,13 @@ func ListTKEAllVersions(client *rancher.Client) (allVersions []string, err error
 		return
 	}
 
-	allVersions = []string{"1.34.1", "1.32.2", "1.30.0"}
+	allVersions = []string{"1.36.2", "1.34.1", "1.32.2"}
 
 	switch {
+	case strings.Contains(serverVersion, "2.16"):
+		allVersions = []string{"1.36.2", "1.34.1", "1.32.2"}
+	case strings.Contains(serverVersion, "2.15"), strings.Contains(serverVersion, "2.14"), strings.Contains(serverVersion, "2.13"):
+		allVersions = []string{"1.34.1", "1.32.2", "1.30.0"}
 	case strings.Contains(serverVersion, "2.12"):
 		allVersions = []string{"1.32.2", "1.30.0"}
 	case strings.Contains(serverVersion, "2.11"):
